@@ -1,0 +1,229 @@
+{
+  "version": "1.0",
+  "title": "Claude Code 实战指南",
+  "description": "从零到精通 Claude Code —— 基于 claude-howto 开源项目，10 个模块覆盖 slash 命令、Memory、Skills、Subagents、MCP、Hooks、Plugins 等核心功能",
+  "parts": [
+    {
+      "id": "part1",
+      "title": "第一部分：基础入门",
+      "order": 1,
+      "description": "掌握 Claude Code 的基本交互方式",
+      "chapters": [
+        {
+          "id": "ch1",
+          "title": "Slash 命令",
+          "order": 1,
+          "partId": "part1",
+          "estimatedMinutes": 60,
+          "knowledgePoints": [
+            "60+ 内置 Slash 命令的分类与用途（/help /config /clear /memory /todo 等）",
+            "自定义 Slash 命令的创建与使用（Project vs User 作用域）",
+            "实战案例：/pr（生成 PR）、/commit（规范提交）、/optimize（代码优化）",
+            "命令链式组合：如何将多个命令串联成自动化工作流",
+            "最佳实践：命名规范、参数设计、上下文管理"
+          ],
+          "keyConcept": "Slash 命令是 Claude Code 的快捷键，学会自定义命令 = 拥有可复用的自动化工具箱",
+          "hasCodePractice": true,
+          "hasProject": false,
+          "sourceRefs": ["claude-howto Ch1"]
+        },
+        {
+          "id": "ch2",
+          "title": "Memory 记忆系统",
+          "order": 2,
+          "partId": "part1",
+          "estimatedMinutes": 45,
+          "knowledgePoints": [
+            "Memory 的 7 种类型与用途区别（user/project/feedback/reference 等）",
+            "CLAUDE.md 文件的作用与最佳编写实践",
+            "自动记忆 vs 手动记忆的使用场景",
+            "Memory 的组织结构：MEMORY.md 索引 + 独立 memory 文件",
+            "实战：创建项目级 CLAUDE.md 和个人开发偏好记忆"
+          ],
+          "keyConcept": "Memory = Claude 的长期记忆，好的 Memory 设计让 Claude 越用越懂你",
+          "hasCodePractice": true,
+          "hasProject": false,
+          "sourceRefs": ["claude-howto Ch2"]
+        }
+      ]
+    },
+    {
+      "id": "part2",
+      "title": "第二部分：能力扩展",
+      "order": 2,
+      "description": "通过 Skills 和 Subagents 扩展 Claude Code 的能力边界",
+      "chapters": [
+        {
+          "id": "ch3",
+          "title": "Skills 技能系统",
+          "order": 3,
+          "partId": "part2",
+          "estimatedMinutes": 75,
+          "knowledgePoints": [
+            "Skill 的定义与结构：SKILL.md + scripts + references + templates",
+            "Frontmatter 元数据设计：name/description 决定触发时机",
+            "渐进式披露机制：三层加载（元数据 → body → 资源文件）",
+            "实战：创建代码审查 Skill、文档生成 Skill、重构 Skill",
+            "Skills 与 MCP 的对比与互补：操作手册 vs 驱动器"
+          ],
+          "keyConcept": "Skills = 可复用的能力插件，渐进式加载避免上下文爆炸",
+          "hasCodePractice": true,
+          "hasProject": true,
+          "sourceRefs": ["claude-howto Ch3"]
+        },
+        {
+          "id": "ch4",
+          "title": "Subagents 子代理机制",
+          "order": 4,
+          "partId": "part2",
+          "estimatedMinutes": 60,
+          "knowledgePoints": [
+            "Subagent 的概念：独立上下文空间的专业 AI 助手",
+            "内置 Subagent 类型（general-purpose/Plan/Explore）",
+            "自定义 Subagent 的定义与配置",
+            "多 Agent 协作模式：代码审查团队、测试团队、文档团队",
+            "Subagent 的隔离与通信：工具限制、上下文独立"
+          ],
+          "keyConcept": "Subagents = 专业分工的 AI 团队，每个 agent 聚焦自己的领域",
+          "hasCodePractice": true,
+          "hasProject": true,
+          "sourceRefs": ["claude-howto Ch4"]
+        }
+      ]
+    },
+    {
+      "id": "part3",
+      "title": "第三部分：集成与自动化",
+      "order": 3,
+      "description": "连接外部工具和自动化工作流",
+      "chapters": [
+        {
+          "id": "ch5",
+          "title": "MCP 协议实战",
+          "order": 5,
+          "partId": "part3",
+          "estimatedMinutes": 75,
+          "knowledgePoints": [
+            "MCP 协议概念：Model Context Protocol 的 Client/Server 架构",
+            "常见 MCP Server：GitHub、Database、Filesystem、Kubernetes",
+            "MCP 配置（.mcp.json）与多 Server 管理",
+            "实战：配置 GitHub MCP、数据库 MCP、文件系统 MCP",
+            "MCP 权限与安全：限制工具访问范围"
+          ],
+          "keyConcept": "MCP = Claude Code 的万能接口，标准化连接任何外部工具和数据源",
+          "hasCodePractice": true,
+          "hasProject": true,
+          "sourceRefs": ["claude-howto Ch5"]
+        },
+        {
+          "id": "ch6",
+          "title": "Hooks 钩子系统",
+          "order": 6,
+          "partId": "part3",
+          "estimatedMinutes": 80,
+          "knowledgePoints": [
+            "Hook 的 28 种事件类型（PreToolUse/PostToolUse/Stop/SessionStart 等）",
+            "三种 Hook 类型：command / prompt / agent",
+            "Hook 配置结构与匹配器（matcher）设计",
+            "实战：代码自动格式化 Hook、安全扫描 Hook、上下文监控 Hook",
+            "Hook 链式组合与调试技巧"
+          ],
+          "keyConcept": "Hooks = 事件驱动的自动化，让 Claude Code 在关键节点自动执行自定义逻辑",
+          "hasCodePractice": true,
+          "hasProject": true,
+          "sourceRefs": ["claude-howto Ch6"]
+        }
+      ]
+    },
+    {
+      "id": "part4",
+      "title": "第四部分：进阶与实战",
+      "order": 4,
+      "description": "掌握高级功能，构建完整工作流",
+      "chapters": [
+        {
+          "id": "ch7",
+          "title": "Plugins 插件系统",
+          "order": 7,
+          "partId": "part4",
+          "estimatedMinutes": 60,
+          "knowledgePoints": [
+            "Plugin 的包结构：.claude-plugin/plugin.json + agents + commands + hooks + MCP",
+            "市场安装 vs 手动安装 vs 本地开发",
+            "实战：PR 审查插件、文档生成插件、DevOps 插件",
+            "Plugin 与 Skill/Subagent 的协同：插件 = 打包好的能力集合",
+            "发布与共享 Plugin"
+          ],
+          "keyConcept": "Plugins = Skills + Agents + Commands + Hooks + MCP 的打包组合，一站式分发",
+          "hasCodePractice": true,
+          "hasProject": true,
+          "sourceRefs": ["claude-howto Ch7"]
+        },
+        {
+          "id": "ch8",
+          "title": "Checkpoints 检查点",
+          "order": 8,
+          "partId": "part4",
+          "estimatedMinutes": 30,
+          "knowledgePoints": [
+            "Checkpoint 的工作机制：文件快照与状态保存",
+            "/rewind 回退操作的使用场景",
+            "Checkpoint 的最佳实践：在关键操作前创建检查点",
+            "与 git 的协同使用：何时用 checkpoint，何时用 git",
+            "自动 checkpoint 配置"
+          ],
+          "keyConcept": "Checkpoints = Claude Code 的「撤销」系统，大胆实验不怕出错",
+          "hasCodePractice": false,
+          "hasProject": false,
+          "sourceRefs": ["claude-howto Ch8"]
+        }
+      ]
+    },
+    {
+      "id": "part5",
+      "title": "第五部分：综合实战与 CLI",
+      "order": 5,
+      "description": "高级功能与命令行集成",
+      "chapters": [
+        {
+          "id": "ch9",
+          "title": "高级功能深度解析",
+          "order": 9,
+          "partId": "part5",
+          "estimatedMinutes": 75,
+          "knowledgePoints": [
+            "Plan 模式：复杂任务先规划再执行",
+            "Auto 模式：全自主执行（Research Preview）",
+            "权限模式对比：default/acceptEdits/plan/auto/bypassPermissions",
+            "远程控制与多会话管理",
+            "使用统计与成本优化（/usage /cost）",
+            "自定义主题与状态栏"
+          ],
+          "keyConcept": "高级功能 = 从「使用 Claude Code」到「驾驭 Claude Code」的跃迁",
+          "hasCodePractice": true,
+          "hasProject": false,
+          "sourceRefs": ["claude-howto Ch9"]
+        },
+        {
+          "id": "ch10",
+          "title": "CLI 命令行集成",
+          "order": 10,
+          "partId": "part5",
+          "estimatedMinutes": 45,
+          "knowledgePoints": [
+            "CLI 模式 vs 交互模式的对比与选择",
+            "管道（pipe）操作：将 Claude Code 集成到 shell 工作流",
+            "CI/CD 集成：在自动化流水线中使用 Claude Code",
+            "--print / --json 输出模式与脚本化",
+            "环境变量与配置管理（CLAUDE_CODE_* 环境变量）",
+            "性能优化：--fast 模式、会话复用"
+          ],
+          "keyConcept": "CLI 模式 = Claude Code 作为 Unix 哲学的 AI 组件，融入现有工具链",
+          "hasCodePractice": true,
+          "hasProject": false,
+          "sourceRefs": ["claude-howto Ch10"]
+        }
+      ]
+    }
+  ]
+}

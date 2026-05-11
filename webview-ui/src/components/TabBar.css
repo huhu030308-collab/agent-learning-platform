@@ -1,0 +1,31 @@
+.tab-bar {
+  display: flex;
+  flex-direction: row;
+  border-bottom: 1px solid var(--vscode-sideBarSectionHeader-border);
+  background-color: var(--vscode-sideBar-background);
+  flex-shrink: 0;
+}
+
+.tab-button {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 10px;
+  font-size: 12px;
+  color: var(--vscode-sideBarTitle-foreground);
+  background: none;
+  border: none;
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  transition: color 0.15s, border-color 0.15s;
+  white-space: nowrap;
+}
+
+.tab-button:hover {
+  color: var(--vscode-tab-activeForeground);
+}
+
+.tab-button.active {
+  color: var(--vscode-tab-activeForeground);
+  border-bottom-color: var(--vscode-tab-activeBorderTop, var(--vscode-focusBorder));
+}

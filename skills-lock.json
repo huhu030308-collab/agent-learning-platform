@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "skills": {
+    "brainstorming": {
+      "source": "obra/superpowers",
+      "sourceType": "github",
+      "skillPath": "skills/brainstorming/SKILL.md",
+      "computedHash": "f483c304fcde060211ffae00f49bb728536e7e7613c99db45b5b924d9fc17243"
+    },
+    "frontend-design": {
+      "source": "C:\\Users\\18772\\AppData\\Local\\Temp\\tmp.b1YJQAYYxa",
+      "sourceType": "local",
+      "computedHash": "516bd2154eb843a8240e43d5b285229129853114ad7075a5e141e1c08e408c84"
+    },
+    "planning-with-files": {
+      "source": "C:\\Users\\18772\\AppData\\Local\\Temp\\tmp.SlbfYojTty",
+      "sourceType": "local",
+      "computedHash": "8e881585d45dc7ff75abf995e2409348323b07b444361677521cfcaad1611350"
+    }
+  }
+}

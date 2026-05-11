@@ -1,0 +1,335 @@
+{
+  "version": "1.1",
+  "title": "Agent 开发学习路径",
+  "description": "基于 Hello-Agents 教程的五部分 16 章学习路径，从基础概念到毕业设计",
+  "parts": [
+    {
+      "id": "part1",
+      "title": "第一部分：智能体与语言模型基础",
+      "order": 1,
+      "description": "建立 Agent 基础知识体系，理解 LLM 核心原理",
+      "chapters": [
+        {
+          "id": "ch1",
+          "title": "初识智能体",
+          "order": 1,
+          "partId": "part1",
+          "estimatedMinutes": 45,
+          "knowledgePoints": [
+            "Agent 的基本定义与核心特征（自主性、反应性、主动性、社交性）",
+            "Agent 类型分类：反应式 / 认知式 / 协作式",
+            "经典范式概览：ReAct / Plan-and-Solve / Reflection",
+            "Agent vs 传统程序 vs 工作流的本质区别",
+            "Agent 应用场景全景图（代码助手 / 客服 / 自动化 / 研究）"
+          ],
+          "keyConcept": "理解 Agent ≠ 普通 LLM 调用，核心是「感知-思考-行动」循环",
+          "hasCodePractice": false,
+          "hasProject": false,
+          "sourceRefs": ["Hello-Agents Ch1"]
+        },
+        {
+          "id": "ch2",
+          "title": "智能体发展史",
+          "order": 2,
+          "partId": "part1",
+          "estimatedMinutes": 40,
+          "knowledgePoints": [
+            "符号主义 AI 时代的早期 Agent 尝试",
+            "反应式 Agent 与行为主义学派",
+            "混合式 Agent 架构的出现",
+            "LLM 驱动的新一代 Agent 关键里程碑",
+            "Agent 技术发展趋势与未来方向"
+          ],
+          "keyConcept": "从规则驱动到 LLM 驱动，理解 Agent 演进脉络有助于判断技术选型",
+          "hasCodePractice": false,
+          "hasProject": false,
+          "sourceRefs": ["Hello-Agents Ch2"]
+        },
+        {
+          "id": "ch3",
+          "title": "大语言模型基础",
+          "order": 3,
+          "partId": "part1",
+          "estimatedMinutes": 60,
+          "knowledgePoints": [
+            "Transformer 架构核心：Self-Attention 机制",
+            "Prompt Engineering：零样本/少样本/思维链/角色扮演",
+            "主流 LLM 对比：GPT/Claude/DeepSeek/Qwen 等",
+            "LLM 的能力与局限：幻觉/推理边界/上下文窗口",
+            "API 调用实践：流式输出与参数调优"
+          ],
+          "keyConcept": "LLM 是 Agent 的大脑，理解其能力边界是设计好 Agent 的前提",
+          "hasCodePractice": true,
+          "hasProject": false,
+          "sourceRefs": ["Hello-Agents Ch3"]
+        }
+      ]
+    },
+    {
+      "id": "part2",
+      "title": "第二部分：构建你的大语言模型智能体",
+      "order": 2,
+      "description": "动手实践，从经典范式到自研框架",
+      "chapters": [
+        {
+          "id": "ch4",
+          "title": "智能体经典范式构建",
+          "order": 4,
+          "partId": "part2",
+          "estimatedMinutes": 90,
+          "knowledgePoints": [
+            "ReAct 范式：Thought → Action → Observation 循环",
+            "Plan-and-Solve 范式：先规划再执行",
+            "Reflection 范式：自我批判与迭代优化",
+            "三种范式的对比与适用场景分析",
+            "手写实现：从零构建三种 Agent 循环"
+          ],
+          "keyConcept": "理解不同范式的设计哲学，根据任务特点选择或组合使用",
+          "hasCodePractice": true,
+          "hasProject": true,
+          "sourceRefs": ["Hello-Agents Ch4"]
+        },
+        {
+          "id": "ch5",
+          "title": "基于低代码平台的智能体搭建",
+          "order": 5,
+          "partId": "part2",
+          "estimatedMinutes": 60,
+          "knowledgePoints": [
+            "主流低代码 Agent 平台对比：Coze / Dify / n8n",
+            "Coze 平台工作流设计与插件生态",
+            "Dify 的 RAG Pipeline 与 Agent 编排",
+            "n8n 的自动化工作流与 AI 节点",
+            "低代码平台 vs 代码框架的选择策略"
+          ],
+          "keyConcept": "低代码平台适合快速验证，代码框架适合深度定制",
+          "hasCodePractice": false,
+          "hasProject": false,
+          "sourceRefs": ["Hello-Agents Ch5"]
+        },
+        {
+          "id": "ch6",
+          "title": "框架开发实践",
+          "order": 6,
+          "partId": "part2",
+          "estimatedMinutes": 75,
+          "knowledgePoints": [
+            "主流框架概览：LangGraph / AutoGen / AgentScope / CrewAI",
+            "LangGraph 的状态图模型与工具集成",
+            "AutoGen 多 Agent 对话模式",
+            "CrewAI 角色扮演式 Agent 协作",
+            "框架选型 Checklist"
+          ],
+          "keyConcept": "用框架提效，但不要被框架束缚——理解原理后才能灵活选型",
+          "hasCodePractice": true,
+          "hasProject": false,
+          "sourceRefs": ["Hello-Agents Ch6"]
+        },
+        {
+          "id": "ch7",
+          "title": "构建你的 Agent 框架",
+          "order": 7,
+          "partId": "part2",
+          "estimatedMinutes": 120,
+          "knowledgePoints": [
+            "HelloAgents 框架设计哲学：轻量级/渐进式/万物皆工具",
+            "分层架构设计：core / agents / tools / context",
+            "LLM 多提供商适配器模式（OpenAI/Anthropic/Gemini）",
+            "工具系统：注册/调用/错误处理/熔断器",
+            "版本迭代策略：从 v0.1 到 v1.0 的渐进演进"
+          ],
+          "keyConcept": "从「用框架」到「造框架」，真正理解 Agent 底层机制",
+          "hasCodePractice": true,
+          "hasProject": true,
+          "sourceRefs": ["Hello-Agents Ch7"]
+        }
+      ]
+    },
+    {
+      "id": "part3",
+      "title": "第三部分：高级知识扩展",
+      "order": 3,
+      "description": "深入 Agent 核心技术：记忆/上下文/协议/RL/评估",
+      "chapters": [
+        {
+          "id": "ch8",
+          "title": "记忆与检索",
+          "order": 8,
+          "partId": "part3",
+          "estimatedMinutes": 90,
+          "knowledgePoints": [
+            "人类记忆启发：感觉记忆 → 工作记忆 → 长期记忆",
+            "Agent 记忆系统设计：短期/长期/情景记忆",
+            "RAG 原理：Embedding → 向量数据库 → 检索 → 增强生成",
+            "LlamaIndex / LangChain 的 RAG 实现对比",
+            "Memory + RAG 联合实战：带记忆的知识库 Agent"
+          ],
+          "keyConcept": "记忆是 Agent 从「单次问答」走向「持续对话」的关键",
+          "hasCodePractice": true,
+          "hasProject": false,
+          "sourceRefs": ["Hello-Agents Ch8"]
+        },
+        {
+          "id": "ch9",
+          "title": "上下文工程",
+          "order": 9,
+          "partId": "part3",
+          "estimatedMinutes": 75,
+          "knowledgePoints": [
+            "上下文窗口的本质：注意力调度，不是内存容量",
+            "HistoryManager：历史消息的保留与裁剪策略",
+            "TokenCounter：精确估算 Token 消耗",
+            "ObservationTruncator：工具返回过长时的截断策略",
+            "渐进式披露（Progressive Disclosure）：Skills 的三层加载机制"
+          ],
+          "keyConcept": "上下文管理不是塞得越多越好，而是 Agent 每一步「看到」什么信息",
+          "hasCodePractice": true,
+          "hasProject": false,
+          "sourceRefs": ["Hello-Agents Ch9"]
+        },
+        {
+          "id": "ch10",
+          "title": "智能体通信协议",
+          "order": 10,
+          "partId": "part3",
+          "estimatedMinutes": 100,
+          "knowledgePoints": [
+            "MCP 协议：Agent 与外部工具的标准化通信",
+            "A2A 协议：Agent 之间的点对点协作",
+            "ANP 协议：大规模 Agent 网络的去中心化通信",
+            "MCP Server 构建实战：从零编写一个 MCP Server",
+            "Skills 与 MCP 的互补关系：操作手册 vs USB 驱动"
+          ],
+          "keyConcept": "MCP 解决「能连接」的问题，Skills 解决「会用」的问题",
+          "hasCodePractice": true,
+          "hasProject": true,
+          "sourceRefs": ["Hello-Agents Ch10"]
+        },
+        {
+          "id": "ch11",
+          "title": "Agentic-RL：训练 Agent 思考",
+          "order": 11,
+          "partId": "part3",
+          "estimatedMinutes": 90,
+          "knowledgePoints": [
+            "从 SFT 到 RLHF 到 GRPO 的训练演进",
+            "强化学习基础：状态/动作/奖励/策略",
+            "Agentic RL 的特点：工具调用作为动作空间",
+            "GRPO 算法原理与实践",
+            "训练流程全览：数据准备 → 奖励设计 → 训练 → 评估"
+          ],
+          "keyConcept": "让 Agent 通过试错学习优化工具调用策略（本章为可选进阶内容）",
+          "hasCodePractice": true,
+          "hasProject": false,
+          "sourceRefs": ["Hello-Agents Ch11"]
+        },
+        {
+          "id": "ch12",
+          "title": "智能体性能评估",
+          "order": 12,
+          "partId": "part3",
+          "estimatedMinutes": 75,
+          "knowledgePoints": [
+            "为什么 Agent 评估比传统软件测试更难（输出不确定性/标准多样性）",
+            "核心评估指标：工具调用准确率/任务完成率/效率/安全",
+            "主流 Benchmark：BFCL（工具调用）/ τ-bench（任务）/ SWE-bench（代码）",
+            "评估框架设计：数据集/指标/自动化流水线",
+            "建立自己的评估基线：先定义「好」，再优化"
+          ],
+          "keyConcept": "没有评估的 Agent 开发 = 凭感觉调参，先建立评估基线再优化",
+          "hasCodePractice": true,
+          "hasProject": false,
+          "sourceRefs": ["Hello-Agents Ch12"]
+        }
+      ]
+    },
+    {
+      "id": "part4",
+      "title": "第四部分：综合案例进阶",
+      "order": 4,
+      "description": "真实项目实战，将知识转化为能力",
+      "chapters": [
+        {
+          "id": "ch13",
+          "title": "智能旅行助手",
+          "order": 13,
+          "partId": "part4",
+          "estimatedMinutes": 120,
+          "knowledgePoints": [
+            "项目需求分析：旅行规划 Agent 的功能边界",
+            "MCP 多服务集成：天气 API + 地图 API + 酒店预订 API",
+            "多 Agent 协作编排：规划 Agent + 预订 Agent + 通知 Agent",
+            "用户偏好学习与个性化推荐",
+            "完整的开发流程：设计 → 编码 → 测试 → 部署"
+          ],
+          "keyConcept": "第一个端到端 Agent 项目，体验从需求到部署的完整流程",
+          "hasCodePractice": true,
+          "hasProject": true,
+          "sourceRefs": ["Hello-Agents Ch13"]
+        },
+        {
+          "id": "ch14",
+          "title": "自动化深度研究智能体",
+          "order": 14,
+          "partId": "part4",
+          "estimatedMinutes": 120,
+          "knowledgePoints": [
+            "DeepResearch Agent 架构解析：搜索 → 分析 → 综合 → 报告",
+            "多轮信息收集与交叉验证策略",
+            "长文本报告的自动生成与结构化",
+            "搜索质量评估与源可信度判断",
+            "DeepResearch 的开源实现对比与优化"
+          ],
+          "keyConcept": "学习如何构建能自主研究并生成深度报告的 Agent",
+          "hasCodePractice": true,
+          "hasProject": true,
+          "sourceRefs": ["Hello-Agents Ch14"]
+        },
+        {
+          "id": "ch15",
+          "title": "构建赛博小镇",
+          "order": 15,
+          "partId": "part4",
+          "estimatedMinutes": 120,
+          "knowledgePoints": [
+            "Agent 与游戏/仿真的结合：多 Agent 自主交互",
+            "社会动态模拟：Agent 的角色、目标、记忆和社交网络",
+            "涌现行为的观察与分析",
+            "仿真系统的架构设计：世界模型 + Agent 管理器",
+            "可视化与交互式调试"
+          ],
+          "keyConcept": "探索多 Agent 系统中的涌现行为，理解 Agent 社会的复杂性",
+          "hasCodePractice": true,
+          "hasProject": true,
+          "sourceRefs": ["Hello-Agents Ch15"]
+        }
+      ]
+    },
+    {
+      "id": "part5",
+      "title": "第五部分：毕业设计及未来展望",
+      "order": 5,
+      "description": "独立完成完整 Agent 应用，总结与展望",
+      "chapters": [
+        {
+          "id": "ch16",
+          "title": "毕业设计",
+          "order": 16,
+          "partId": "part5",
+          "estimatedMinutes": 180,
+          "knowledgePoints": [
+            "自主选题指南：如何选择有价值的 Agent 项目",
+            "完整开发流程：需求分析 → 架构设计 → 编码实现 → 测试评估",
+            "System Prompt 设计评审",
+            "AI 辅助开发：利用 Coding Agent 加速开发",
+            "项目展示与文档编写"
+          ],
+          "keyConcept": "从学习者到构建者的最终跃迁，完成属于你自己的 Agent 应用",
+          "hasCodePractice": true,
+          "hasProject": true,
+          "sourceRefs": ["Hello-Agents Ch16"]
+        }
+      ]
+    }
+  ]
+}

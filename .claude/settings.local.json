@@ -1,0 +1,37 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python *)",
+      "Bash(git config *)",
+      "Bash(gh --version)",
+      "Bash(gh auth *)",
+      "Bash(curl -sI --connect-timeout 10 https://github.com)",
+      "Bash(echo \"exit: $?\")",
+      "Bash(curl -sI --connect-timeout 15 https://github.com)",
+      "Bash(C:/Program Files/GitHub CLI/gh.exe auth *)",
+      "Bash(\"C:/Program Files/GitHub CLI/gh.exe\" repo create pomodoro --source . --public --push --remote origin)",
+      "Bash(npx skills *)",
+      "Bash(git ls-remote *)",
+      "WebFetch(domain:github.com)",
+      "Bash(gh repo *)",
+      "WebFetch(domain:raw.githubusercontent.com)",
+      "Bash(git clone *)",
+      "Read(//tmp/**)",
+      "Bash(mkdir -p tasks)",
+      "Bash(ls -la \"D:/Work/Claude code-demo/hello-agents/\" | head -20)",
+      "Read(//d/Work/Claude code-demo/hello-agents/**)",
+      "Bash(pip install *)",
+      "Bash(python3 -c ' *)",
+      "Bash(mkdir -p \"d:/Work/Claude code-demo/ccstudy/src/sidebar\" \"d:/Work/Claude code-demo/ccstudy/src/shared\" \"d:/Work/Claude code-demo/ccstudy/webview-ui/src/components\" \"d:/Work/Claude code-demo/ccstudy/webview-ui/src/hooks\" \"d:/Work/Claude code-demo/ccstudy/webview-ui/src/styles\" \"d:/Work/Claude code-demo/ccstudy/.vscode\" \"d:/Work/Claude code-demo/ccstudy/media\" \"d:/Work/Claude code-demo/ccstudy/dist\")",
+      "Bash(npm install *)",
+      "Bash(npm run *)",
+      "Bash(node -e \"console.log\\(require\\('marked/package.json'\\).version\\)\")",
+      "Bash(gh api *)",
+      "Bash(git add *)"
+    ],
+    "additionalDirectories": [
+      "D:\\Work\\Claude code-demo\\ccstudy",
+      "d:\\Work\\Claude code-demo\\ccstudy"
+    ]
+  }
+}

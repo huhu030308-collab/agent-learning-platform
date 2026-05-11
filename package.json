@@ -1,0 +1,94 @@
+{
+  "name": "agent-learning-assistant",
+  "displayName": "Agent 开发学习助手",
+  "description": "结构化课程 + AI对话 + 项目实战，系统学习 AI Agent 应用开发",
+  "version": "0.0.1",
+  "publisher": "agent-learner",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Education",
+    "Other"
+  ],
+  "keywords": [
+    "agent",
+    "ai",
+    "智能体",
+    "学习",
+    "教程"
+  ],
+  "activationEvents": [
+    "onView:agentLearningAssistant.sidebar"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "agentLearningAssistant",
+          "title": "Agent 学习",
+          "icon": "media/icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "agentLearningAssistant": [
+        {
+          "type": "webview",
+          "id": "agentLearningAssistant.sidebar",
+          "name": "学习助手"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Agent 学习助手",
+      "properties": {
+        "agentLearningAssistant.apiKey": {
+          "type": "string",
+          "default": "",
+          "description": "DeepSeek API Key（也可通过环境变量 DEEPSEEK_API_KEY 设置）"
+        },
+        "agentLearningAssistant.model": {
+          "type": "string",
+          "default": "deepseek-chat",
+          "description": "模型名称"
+        },
+        "agentLearningAssistant.baseUrl": {
+          "type": "string",
+          "default": "https://api.deepseek.com",
+          "description": "API Base URL（默认为 DeepSeek 官方地址，可改为其他 OpenAI 兼容端点）"
+        }
+      }
+    },
+    "commands": [
+      {
+        "command": "agentLearningAssistant.openPanel",
+        "title": "Agent 学习: 打开面板"
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run build",
+    "build": "node esbuild.config.mjs",
+    "watch": "node esbuild.config.mjs --watch",
+    "compile": "tsc -p ./tsconfig.json --noEmit",
+    "lint": "echo 'no linter configured'",
+    "package": "vsce package"
+  },
+  "dependencies": {
+    "marked": "^12.0.2",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0"
+  },
+  "devDependencies": {
+    "@types/node": "^25.6.2",
+    "@types/react": "^18.2.0",
+    "@types/react-dom": "^18.2.0",
+    "@types/vscode": "^1.85.0",
+    "@vscode/vsce": "^2.22.0",
+    "esbuild": "^0.19.0",
+    "typescript": "^5.3.0"
+  }
+}

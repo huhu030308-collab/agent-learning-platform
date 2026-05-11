@@ -1,0 +1,26 @@
+{
+  "courses": [
+    {
+      "id": "hello-agents",
+      "title": "Hello-Agents 智能体教程",
+      "author": "Datawhale 社区",
+      "description": "从零开始构建智能体，16章系统教程，涵盖 Agent 基础、经典范式、自研框架、Memory/RAG、MCP 协议、Agentic-RL 等核心主题",
+      "language": "zh",
+      "version": "1.1",
+      "chapters": 16,
+      "outlinePath": "hello-agents/outline.json",
+      "tags": ["入门", "框架开发", "MCP", "RAG"]
+    },
+    {
+      "id": "claude-howto",
+      "title": "Claude Code 实战指南",
+      "author": "luongnv89 社区",
+      "description": "10 个模块掌握 Claude Code 全部功能：Slash命令、Memory、Skills、Subagents、MCP、Hooks、Plugins，附 copy-paste 模板",
+      "language": "zh",
+      "version": "1.0",
+      "chapters": 10,
+      "outlinePath": "claude-howto/outline.json",
+      "tags": ["Claude Code", "MCP", "Skills", "Hooks", "实战"]
+    }
+  ]
+}
